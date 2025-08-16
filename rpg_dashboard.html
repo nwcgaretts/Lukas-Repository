@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RPG Dashboard – Notion Style</title>
+  <style>
+    :root{
+      --bg:#0b0f10;
+      --panel:#12181a;
+      --panel-2:#0f1416;
+      --accent:#6ee7b7;
+      --accent-2:#34d399;
+      --text:#e5ecec;
+      --muted:#9fb2b2;
+      --danger:#ef4444;
+      --warning:#f59e0b;
+      --ok:#22c55e;
+      --card:#0d1315;
+      --border:rgba(255,255,255,.07);
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 18px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background: radial-gradient(1200px 800px at 10% -10%, rgba(52, 211, 153, .1), transparent 60%),
+                  radial-gradient(800px 800px at 90% 0%, rgba(110, 231, 183, .07), transparent 60%),
+                  var(--bg);
+      color:var(--text);
+      font: 16px/1.6 system-ui, -apple-system, Segoe UI, Roboto, Inter, "Noto Sans", "Helvetica Neue", Arial, "Apple Color Emoji","Segoe UI Emoji";
+    }
+    .wrap{
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+    header{
+      display:grid;
+      grid-template-columns: 120px 1fr auto;
+      gap:20px;
+      align-items:center;
+      background: linear-gradient(180deg, rgba(52,211,153,.06), rgba(52,211,153,.0)),
+                  var(--panel);
+      border:1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow:hidden;
+    }
+    header::after{
+      content:"";
+      position:absolute; inset:-1px;
+      border-radius:inherit;
+      pointer-events:none;
+      background: radial-gradient(300px 300px at 120% -20%, rgba(110,231,183,.2), transparent 60%);
+      mix-blend-mode: screen;
+      opacity:.5;
+    }
+    .avatar{
+      width: 110px; height:110px;
+      border-radius: 24px;
+      background:
+        radial-gradient(120px 120px at 30% 20%, rgba(110,231,183,.35), transparent 55%),
+        linear-gradient(135deg, #164e63, #052e2b);
+      border:1px solid var(--border);
+      display:grid; place-items:center;
+      font-size:52px;
+      user-select:none;
+    }
+    .title h1{
+      margin: 4px 0 6px;
+      font-size: 28px;
+      letter-spacing: .3px;
+    }
+    .title .quote{
+      color: var(--muted);
+      font-style: italic;
+      font-size: 14px;
+    }
+    .title .meta{
+      margin-top: 10px;
+      display:flex; gap:10px; flex-wrap:wrap;
+    }
+    .pill{
+      border:1px solid var(--border);
+      background: var(--panel-2);
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 13px;
+      color: #cfe7e1;
+    }
+    .xp{
+      display:grid;
+      gap:8px;
+      min-width: 260px;
+    }
+    .bar{
+      height: 12px;
+      background: #0b1213;
+      border-radius: 999px;
+      border:1px solid var(--border);
+      overflow:hidden;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.03);
+    }
+    .bar>span{
+      display:block;
+      height:100%;
+      width: 58%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      box-shadow: 0 0 20px rgba(110,231,183,.25);
+    }
+    main{
+      margin-top: 22px;
+      display:grid;
+      grid-template-columns: 320px 1fr;
+      gap:20px;
+    }
+    .panel{
+      background: var(--panel);
+      border:1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+    h2{
+      margin: 0 0 10px;
+      font-size: 16px;
+      letter-spacing: .3px;
+      color:#d8f3ea;
+    }
+    .stats{
+      display:grid; gap:10px;
+    }
+    .stat{
+      display:grid; grid-template-columns: 90px 1fr 44px; align-items:center; gap:10px;
+      background: var(--card);
+      border:1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px;
+    }
+    .stat .name{ color:#d8efe6; font-weight:600; font-size:14px}
+    .stat .gauge{ height: 8px; border-radius: 999px; background:#0b1213; border:1px solid var(--border); overflow:hidden}
+    .stat .gauge>span{ display:block; height:100%; background:linear-gradient(90deg, var(--accent), var(--accent-2))}
+    .stat .val{ text-align:right; color:#c9e6df; font-size:12px}
+    .habits .item{
+      display:flex; align-items:center; gap:10px;
+      padding:10px;
+      background: var(--card);
+      border:1px solid var(--border);
+      border-radius: 12px;
+    }
+    .habits input[type="checkbox"]{ width:18px; height:18px; accent-color: var(--accent-2)}
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .card{
+      position:relative;
+      height: 180px;
+      background:
+        radial-gradient(220px 140px at 80% -10%, rgba(110,231,183,.18), transparent 60%),
+        linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,0)),
+        linear-gradient(135deg, #0a1314, #0a1512 35%, #0b1b16);
+      border:1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      overflow:hidden;
+      box-shadow: var(--shadow);
+      transition: transform .15s ease, border-color .2s ease;
+    }
+    .card:hover{ transform: translateY(-2px); border-color: rgba(110,231,183,.35) }
+    .tag{
+      position:absolute; top:10px; right:10px;
+      font-size:12px; padding:4px 8px; border-radius:999px;
+      background: rgba(52,211,153,.18); color:#bff2e0; border:1px solid rgba(110,231,183,.35);
+      backdrop-filter: blur(4px);
+    }
+    .card h3{ margin: 4px 0 0; font-size:18px}
+    .card p{ margin:8px 0 0; color:var(--muted); font-size:13px}
+    .cards-head{
+      display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;
+    }
+    .small{ color:var(--muted); font-size:12px}
+    .two-col{
+      display:grid; grid-template-columns: 1fr 1fr; gap:16px;
+    }
+    .bio{
+      display:grid; gap:8px;
+      background: var(--card); border:1px solid var(--border); border-radius: 14px; padding:12px;
+    }
+    .bio dt{ color:#cdece2; font-weight:600 }
+    .bio dd{ margin:0 0 6px; color:#a8c5bf }
+    .abilities{
+      display:flex; flex-wrap:wrap; gap:8px;
+    }
+    .abilities .pill{ background:#0b1415; }
+    footer{
+      margin: 16px 0 40px; color:var(--muted); text-align:center; font-size:12px
+    }
+    @media (max-width: 1024px){
+      .grid{ grid-template-columns: repeat(2, 1fr); }
+      header{ grid-template-columns: 90px 1fr; }
+      .xp{ grid-column: 1 / -1; }
+      .avatar{ width:90px; height:90px; font-size:40px}
+    }
+    @media (max-width: 720px){
+      main{ grid-template-columns: 1fr; }
+      .grid{ grid-template-columns: 1fr; }
+      .two-col{ grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="avatar">🌿</div>
+      <div class="title">
+        <h1>Ashlynn – RPG Dashboard</h1>
+        <div class="quote">“Our deepest fear is not that we are inadequate. It is that we are powerful beyond measure.”</div>
+        <div class="meta">
+          <span class="pill">Level 5</span>
+          <span class="pill">Class: Creator</span>
+          <span class="pill">Alignment: Chaotic Good</span>
+        </div>
+      </div>
+      <div class="xp">
+        <div class="small">XP: 517 / 900 to Level 6</div>
+        <div class="bar"><span style="width:58%"></span></div>
+      </div>
+    </header>
+
+    <main>
+      <section class="panel">
+        <h2>📊 Stats</h2>
+        <div class="stats">
+          <div class="stat">
+            <div class="name">Health</div>
+            <div class="gauge"><span style="width:70%"></span></div>
+            <div class="val">7/10</div>
+          </div>
+          <div class="stat">
+            <div class="name">Willpower</div>
+            <div class="gauge"><span style="width:80%"></span></div>
+            <div class="val">8/10</div>
+          </div>
+          <div class="stat">
+            <div class="name">Mood</div>
+            <div class="gauge"><span style="width:80%"></span></div>
+            <div class="val">8/10</div>
+          </div>
+          <div class="stat">
+            <div class="name">Intel</div>
+            <div class="gauge"><span style="width:50%"></span></div>
+            <div class="val">5/10</div>
+          </div>
+          <div class="stat">
+            <div class="name">Spiritual</div>
+            <div class="gauge"><span style="width:40%"></span></div>
+            <div class="val">4/10</div>
+          </div>
+          <div class="stat">
+            <div class="name">Core</div>
+            <div class="gauge"><span style="width:60%"></span></div>
+            <div class="val">6/10</div>
+          </div>
+        </div>
+
+        <h2 style="margin-top:16px">✅ Daily Quests</h2>
+        <div class="habits">
+          <div class="item"><input type="checkbox" id="h1"><label for="h1">Hair Care & Collagen Drink (+7 Appearance)</label></div>
+          <div class="item"><input type="checkbox" id="h2"><label for="h2">Scripting (+7 Creation)</label></div>
+          <div class="item"><input type="checkbox" id="h3"><label for="h3">Reading (+5 Intel)</label></div>
+        </div>
+
+        <h2 style="margin-top:16px">📅 Objetivos del Mes</h2>
+        <ul style="margin:0 0 6px 18px">
+          <li>Publicar 3 entradas en el blog</li>
+          <li>Crear 1 video de YouTube de alta calidad</li>
+          <li>Alcanzar 1000 suscriptores</li>
+        </ul>
+      </section>
+
+      <section class="panel">
+        <div class="cards-head">
+          <h2>🎯 Pursuits / Quests</h2>
+          <div class="small">Vista estilo Notion “Gallery”</div>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <span class="tag">High</span>
+            <h3>Career</h3>
+            <p>Construir portafolio, aplicar a 5 ofertas/semana, mejorar CV.</p>
+          </article>
+          <article class="card">
+            <span class="tag">High</span>
+            <h3>YouTube</h3>
+            <p>1 video largo + 3 shorts; guiones y miniaturas.</p>
+          </article>
+          <article class="card">
+            <span class="tag">Medium</span>
+            <h3>Calligraphy</h3>
+            <p>30 min al día, alfabeto y trazos básicos.</p>
+          </article>
+          <article class="card">
+            <span class="tag">Low</span>
+            <h3>Drawing</h3>
+            <p>Estudio de anatomía y color 3x semana.</p>
+          </article>
+          <article class="card">
+            <span class="tag">Medium</span>
+            <h3>Outdoor</h3>
+            <p>Senderismo semanal + fotos de paisajes.</p>
+          </article>
+          <article class="card">
+            <span class="tag">Medium</span>
+            <h3>Reading</h3>
+            <p>2 libros/mes; notas y resúmenes.</p>
+          </article>
+        </div>
+
+        <div class="two-col" style="margin-top:16px">
+          <div class="panel" style="padding:12px">
+            <h2>📖 Bio</h2>
+            <dl class="bio">
+              <div><dt>Edad</dt><dd>27</dd></div>
+              <div><dt>Cumpleaños</dt><dd>9 de abril</dd></div>
+              <div><dt>Altura</dt><dd>165 cm</dd></div>
+            </dl>
+            <h2>🧬 Habilidades Exclusivas</h2>
+            <div class="abilities">
+              <span class="pill">Summon Celestials</span>
+              <span class="pill">Alter Personas</span>
+              <span class="pill">Deep Focus</span>
+            </div>
+          </div>
+          <div class="panel" style="padding:12px">
+            <h2>🧭 Valores</h2>
+            <div class="abilities">
+              <span class="pill">Autenticidad</span>
+              <span class="pill">Belleza</span>
+              <span class="pill">Creatividad</span>
+              <span class="pill">Libertad</span>
+            </div>
+            <h2 style="margin-top:12px">⚠️ Debilidades</h2>
+            <div class="abilities">
+              <span class="pill">Miedo a la incertidumbre</span>
+              <span class="pill">Dificultad para arriesgar</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>HTML + CSS estático. Puedes alojarlo y embeberlo en Notion con “/embed”.</footer>
+  </div>
+</body>
+</html>
